@@ -1,0 +1,1 @@
+The project has been completed successfully. You can view the website by opening the `index.html` file in your browser.

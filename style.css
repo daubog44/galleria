@@ -1,0 +1,799 @@
+/* Stile generale */
+:root {
+    --primary-bg: #ffffff;
+    --secondary-bg: #f9f9f9;
+    --text-color: #333;
+    --heading-color: #222;
+    --accent-color: #c8a876;
+    --border-color: #ddd;
+    --shadow-color: rgba(0,0,0,0.05);
+    --font-main: 'Cormorant Garamond', serif;
+    --font-secondary: 'Montserrat', sans-serif;
+    --transition-speed: 0.3s;
+}
+
+:root[data-theme="dark"] {
+    --primary-bg: #1a1a1a;
+    --secondary-bg: #2a2a2a;
+    --text-color: #ccc;
+    --heading-color: #fff;
+    --border-color: #444;
+    --shadow-color: rgba(255,255,255,0.05);
+}
+
+body {
+    font-family: var(--font-secondary);
+    margin: 0;
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    line-height: 1.8;
+    font-size: 16px;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-main);
+    font-weight: 700;
+    color: var(--heading-color);
+}
+
+h1 {
+    text-align: center;
+    margin-top: 60px;
+    margin-bottom: 60px;
+    font-size: 4em;
+    letter-spacing: 2px;
+}
+
+/* Header */
+header {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px var(--shadow-color);
+    padding: 25px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+:root[data-theme="dark"] header {
+    background-color: rgba(26, 26, 26, 0.8);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-family: var(--font-main);
+    font-size: 2.2em;
+    font-weight: 700;
+    color: var(--heading-color);
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 40px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    padding-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transition: width 0.4s ease;
+}
+
+nav ul li a:hover {
+    color: var(--accent-color);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* Theme Switcher */
+#theme-switcher {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.5em;
+    cursor: pointer;
+    margin-left: 30px;
+    transition: color var(--transition-speed);
+}
+
+#theme-switcher:hover {
+    color: var(--accent-color);
+}
+
+/* Hamburger Menu */
+#menu-toggle {
+    display: none; /* Hidden by default on larger screens */
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.8em;
+    cursor: pointer;
+    margin-left: 20px;
+    transition: color var(--transition-speed);
+}
+
+#menu-toggle:hover {
+    color: var(--accent-color);
+}
+
+/* Galleria */
+.gallery-grid {
+    column-count: 4;
+    column-gap: 25px;
+    padding-bottom: 50px;
+}
+
+.gallery-item {
+    margin-bottom: 25px;
+    break-inside: avoid;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px var(--shadow-color);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(0,0,0,0.12);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-item .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    color: #fff;
+    padding: 40px 20px 20px;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    font-size: 1.1em;
+    font-family: var(--font-main);
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.overlay-title {
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.overlay-price {
+    font-size: 1em;
+    font-weight: 600;
+    color: #aaffaa; /* Colore verde chiaro per il prezzo */
+}
+
+.overlay-sold {
+    font-size: 1em;
+    font-weight: 600;
+    color: #ffaaaa; /* Colore rosso chiaro per venduto */
+    text-transform: uppercase;
+}
+
+/* Modale */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.modal-inner-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px; /* Aumentata la spaziatura */
+    max-width: 90vw;
+    max-height: 90vh;
+    width: 100%;
+}
+
+.modal-content {
+    max-width: 55%; /* Leggermente ridotto per dare più spazio alla didascalia */
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+#modal-caption {
+    flex: 1;
+    color: #ccc;
+    font-size: 1.1em;
+    text-align: left;
+    max-width: 45%; /* Aumentato per dare più spazio al testo */
+    padding: 20px; /* Aggiunto padding per estetica */
+    background-color: rgba(0,0,0,0.7); /* Sfondo leggermente più scuro per leggibilità */
+    border-radius: 8px;
+    box-sizing: border-box;
+    overflow-y: visible; /* Rimosso lo scroll per desktop */
+    max-height: none; /* Rimosso limite altezza per desktop */
+}
+
+/* Stile per modale senza informazioni */
+.modal.no-info .modal-inner-content {
+    flex-direction: column;
+}
+
+.modal.no-info .modal-content {
+    max-width: 100%;
+    max-height: 90vh;
+}
+
+.modal.no-info #modal-caption {
+    display: none;
+}
+
+#modal-caption h3 {
+    font-size: 2.2em;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+#modal-caption p {
+    margin-bottom: 15px;
+    line-height: 1.7;
+}
+
+#modal-caption .btn {
+    margin-top: 25px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: #f1f1f1;
+    font-size: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+    opacity: 0.8;
+    z-index: 1002;
+}
+
+.close:hover,
+.close:focus {
+    color: #bbb;
+    text-decoration: none;
+    cursor: pointer;
+    opacity: 1;
+}
+
+/* Pagina Biografia */
+.biography-content {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.author-photo {
+    width: 350px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 15px 30px var(--shadow-color);
+}
+
+#biography-text {
+    flex: 1;
+    font-size: 1.1em;
+}
+
+.contact-link {
+    text-align: center;
+    margin: 60px 0;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: #fff;
+    padding: 15px 35px;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+    background-color: #b38b57;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+}
+
+/* Pagina Stile */
+.style-content {
+    position: relative;
+    padding: 40px 0;
+}
+
+.style-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 100%;
+    background-color: var(--accent-color);
+    opacity: 0.5;
+}
+
+.style-content article {
+    position: relative;
+    width: 45%;
+    padding: 30px;
+    margin-bottom: 40px;
+    background-color: var(--secondary-bg);
+    box-shadow: 0 10px 20px var(--shadow-color);
+    border-radius: 8px;
+    border-top: 5px solid var(--accent-color);
+}
+
+.style-content .article-left {
+    left: 0;
+    text-align: left;
+}
+
+.style-content .article-right {
+    left: 55%;
+    text-align: left;
+}
+
+.style-content h2 {
+    margin-top: 0;
+    font-size: 1.8em;
+}
+
+.style-content .author {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+/* Pagina Contatti */
+.contact-page-content {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+}
+
+.contact-info-page {
+    flex: 1;
+}
+
+.contact-info-page p {
+    font-size: 1.2em;
+}
+
+.contact-info-page i {
+    color: var(--accent-color);
+    margin-right: 15px;
+}
+
+.contact-socials {
+    margin-top: 30px;
+}
+
+.contact-socials a {
+    color: var(--text-color);
+    font-size: 2em;
+    margin-right: 20px;
+    transition: color var(--transition-speed);
+}
+
+.contact-socials a:hover {
+    color: var(--accent-color);
+}
+
+.contact-form {
+    flex: 1;
+    background-color: var(--secondary-bg);
+    padding: 40px;
+    box-shadow: 0 10px 20px var(--shadow-color);
+    border-radius: 8px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 0.9em;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+#form-status {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    background-color: #222;
+    color: #fff;
+    padding: 60px 0;
+    margin-top: 80px;
+}
+
+:root[data-theme="dark"] footer {
+    background-color: #111;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+footer p {
+    margin: 0;
+    color: #aaa;
+}
+
+.social-links a {
+    color: #fff;
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 1.4em;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--accent-color);
+}
+
+.contact-info p {
+    margin: 5px 0;
+    color: #aaa;
+}
+
+.contact-info i {
+    margin-right: 10px;
+}
+
+/* Back to Top Button */
+#back-to-top {
+    display: none; /* Hidden by default */
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--accent-color);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5em;
+    line-height: 50px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+    z-index: 999;
+}
+
+#back-to-top:hover {
+    background-color: #b38b57;
+    opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .main-nav {
+        display: none; /* Hide by default on smaller screens */
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        padding: 10px 0;
+    }
+
+    :root[data-theme="dark"] .main-nav {
+        background-color: rgba(26, 26, 26, 0.95);
+    }
+
+    .main-nav.active {
+        display: flex;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .main-nav ul li {
+        margin: 10px 0;
+        text-align: center;
+    }
+
+    .main-nav ul li a {
+        padding: 10px 0;
+        display: block;
+    }
+
+    #menu-toggle {
+        display: block; /* Show hamburger on smaller screens */
+    }
+
+    .header-right {
+        justify-content: flex-end;
+        width: auto; /* Allow header-right to shrink */
+    }
+
+    .logo {
+        width: auto; /* Allow logo to shrink */
+        text-align: left;
+        margin-bottom: 0;
+    }
+
+    header .container {
+        flex-wrap: nowrap; /* Prevent wrapping on small screens for the main header row */
+        justify-content: space-between; /* Distribute space between logo and header-right */
+    }
+
+    .style-content::before {
+        left: 20px;
+    }
+    .style-content article {
+        width: auto;
+        left: 0 !important;
+        margin-left: 60px;
+        text-align: left !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery-grid {
+        column-count: 1;
+    }
+
+    .modal-inner-content {
+        flex-direction: column;
+        gap: 20px; /* Spaziatura ridotta per schermi piccoli */
+        justify-content: center;
+        align-items: center; /* Centra gli elementi verticalmente */
+        width: 100%; /* Assicura che il contenitore interno occupi tutta la larghezza */
+        padding-top: 60px; /* Spazio per il pulsante di chiusura */
+    }
+
+    .modal-content {
+        max-width: 95%; /* L'immagine occupa quasi tutta la larghezza disponibile */
+        width: auto;
+        max-height: 60vh; /* Aumentato l'altezza massima dell'immagine per dare più spazio */
+        object-fit: contain;
+        margin: 0 auto; /* Centra l'immagine */
+    }
+
+    #modal-caption {
+        max-width: 95%; /* La didascalia occupa quasi tutta la larghezza disponibile */
+        width: auto;
+        text-align: center; /* Centra il testo della didascalia */
+        max-height: none; /* Rimosso limite altezza per mostrare tutto il contenuto */
+        overflow-y: visible; /* Rimosso lo scroll per mobile */
+        padding: 15px;
+        margin: 0 auto; /* Centra la didascalia */
+        font-size: 0.95em; /* Leggermente ridotto il font per adattarsi meglio */
+    }
+
+    /* Sovrascrivi le regole per .modal.no-info su schermi piccoli */
+    .modal.no-info .modal-inner-content {
+        flex-direction: column;
+        gap: 0; /* Nessun gap quando non ci sono info */
+        padding-top: 60px;
+    }
+
+    .modal.no-info .modal-content {
+        max-width: 100%;
+        max-height: 90vh; /* L'immagine occupa più spazio se non ci sono info */
+    }
+
+    .modal.no-info #modal-caption {
+        display: none;
+    }
+
+    .close {
+        top: 10px; /* Spostato più in alto */
+        right: 10px; /* Spostato più a sinistra */
+        font-size: 40px; /* Leggermente ridotto la dimensione */
+        background-color: rgba(0,0,0,0.5); /* Sfondo per renderlo più visibile */
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+    }
+
+    h1 {
+        font-size: 2.8em;
+    }
+
+    header .container {
+        flex-direction: row; /* Keep logo and menu toggle on one row */
+        flex-wrap: nowrap;
+        justify-content: space-between;
+    }
+    
+    .header-right {
+        margin-top: 0;
+        width: auto;
+    }
+
+    nav ul {
+        margin-top: 0;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+    }
+
+    nav ul li {
+        margin: 5px 15px;
+    }
+
+    .biography-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .author-photo {
+        margin-bottom: 30px;
+        width: 80%;
+    }
+
+    .contact-page-content {
+        flex-direction: column;
+        gap: 30px; /* Adjusted gap for better spacing on small screens */
+    }
+
+    .contact-info-page {
+        width: 100%; /* Ensure it takes full width */
+        box-sizing: border-box;
+        margin-bottom: 20px; /* Add some space below contact info */
+    }
+
+    .contact-form {
+        width: 100%; /* Ensure it takes full width */
+        box-sizing: border-box;
+        padding: 30px; /* Slightly reduced padding for small screens */
+    }
+
+    .style-content::before {
+        display: none;
+    }
+
+    .style-content article {
+        margin-left: 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    footer .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .social-links, .contact-info {
+        margin-top: 25px;
+    }
+    
+    .social-links a {
+        margin: 0 10px;
+    }
+}
+
+@media (max-width: 768px) {
+  .logo .optional-text {
+    display: none;
+  }
+}

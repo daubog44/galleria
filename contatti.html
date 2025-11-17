@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contatti - Galleria Ermetica</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Galleria <span class="optional-text">Ermetica</span></a>
+            </div>
+            <div class="header-right">
+                <button id="menu-toggle" aria-label="Toggle navigation menu"><i class="fas fa-bars"></i></button>
+                <nav id="main-nav" class="main-nav">
+                    <ul>
+                        <li><a href="index.html">Galleria</a></li>
+                        <li><a href="biografia.html">Biografia</a></li>
+                        <li><a href="stile.html">Dicono di me</a></li>
+                        <li><a href="contatti.html">Contatti</a></li>
+                    </ul>
+                </nav>
+                <button id="theme-switcher" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Contatti</h1>
+            <p style="text-align: center; max-width: 800px; margin: 20px auto 40px auto; font-size: 1.1em; line-height: 1.6;">
+                Per qualsiasi domanda, richiesta di acquisto di opere, proposte di collaborazione, informazioni su mostre future o per commissionare lavori su misura, non esitate a contattarmi. Sarò lieto di rispondere al più presto.
+            </p>
+            <div class="contact-page-content">
+                <div id="contact-info-page" class="contact-info-page">
+                    <h2>Informazioni</h2>
+                    <p><i class="fas fa-phone"></i> <strong>Telefono:</strong> +39 345 889 6961</p>
+                    <p><i class="fas fa-envelope"></i> <strong>Email:</strong> <a href="mailto:info@gianmiarte.it">info@gianmiarte.it</a></p>
+                    <div class="contact-socials">
+                        <a href="https://www.instagram.com/gianmi.ferrari.arte?igsh=eDJ3dWxpN3ZxMWgw" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/share/1K38TuWBUf/?mibextid=wwXIfr" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://wa.me/393458896961" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h2>Scrivimi</h2>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Nome</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Messaggio</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Invia Messaggio</button>
+                    </form>
+                    <p id="form-status"></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Galleria Ermetica. Tutti i diritti riservati.</p>
+            <div class="social-links">
+                <!-- I link social verranno caricati qui -->
+            </div>
+            <div class="contact-info">
+                <!-- Le info di contatto verranno caricate qui -->
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
